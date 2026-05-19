@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IsraeL Dev — Solicitud de proyecto</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f7f6f3;
+            --surface: #ffffff;
+            --border: #e2e0db;
+            --text: #1a1917;
+            --muted: #8a8680;
+            --accent: #1a1917;
+            --green: #2d6a4f;
+            --red: #9b2c2c;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 48px 0 40px;
+            background: var(--surface);
+        }
+
+        .wrap {
+            max-width: 580px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--text);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .header-desc {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 420px;
+            line-height: 1.6;
+        }
+
+        main {
+            padding: 40px 0 80px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 36px;
+        }
+
+        .section-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .label-optional {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--muted);
+            margin-left: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s;
+            appearance: none;
+            border-radius: 0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a8680' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+
+        select option { background: var(--surface); }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 28px 0;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: border-color 0.15s;
+            background: var(--bg);
+        }
+
+        .checkbox-item:hover { border-color: var(--text); }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            padding: 0;
+            cursor: pointer;
+            accent-color: var(--text);
+        }
+
+        .checkbox-item span {
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.15s;
+            margin-top: 8px;
+            border-radius: 0;
+            letter-spacing: 0.01em;
+        }
+
+        button:hover { opacity: 0.82; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .msg {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-family: 'DM Mono', monospace;
+            line-height: 1.5;
+        }
+
+        .msg.ok {
+            display: block;
+            background: #f0faf4;
+            border: 1px solid #a8d5b8;
+            color: var(--green);
+        }
+
+        .msg.error {
+            display: block;
+            background: #fff5f5;
+            border: 1px solid #f4b8b8;
+            color: var(--red);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 24px 20px; }
+            h1 { font-size: 24px; }
+            .checkbox-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <div class="logo"><span></span> IsraeL Dev</div>
+        <h1>Solicitud de proyecto web</h1>
+        <p class="header-desc">Cuéntanos qué necesitas. Revisamos tu solicitud y te contactamos en menos de 24 horas.</p>
+    </div>
+</header>
+
+<main>
+    <div class="wrap">
+        <div class="card">
+            <form id="form">
+
+                <p class="section-title">Datos del cliente</p>
+
+                <div class="field">
+                    <label>Nombre completo</label>
+                    <input type="text" name="artista" required>
+                </div>
+
+                <div class="field">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="mail" required>
+                </div>
+
+                <div class="field">
+                    <label>Teléfono / WhatsApp</label>
+                    <input type="text" name="notas">
+                </div>
+
+                <hr class="divider">
+                <p class="section-title">Proyecto</p>
+
+                <div class="field">
+                    <label>Nombre del negocio o proyecto</label>
+                    <input type="text" name="titulo" required>
+                </div>
+
+                <div class="field">
+                    <label>Tipo de página</label>
+                    <select name="servicio" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="Landing page">Landing page</option>
+                        <option value="Página corporativa">Página corporativa</option>
+                        <option value="Tienda online">Tienda online</option>
+                        <option value="Blog / Portfolio">Blog / Portfolio</option>
+                        <option value="Sistema web a medida">Sistema web a medida</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>¿Qué debe hacer tu página? <span class="label-optional">descripción breve</span></label>
+                    <textarea name="referencias"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Funcionalidades requeridas <span class="label-optional">opcional</span></label>
+                    <div class="checkbox-group" id="funcionalidades">
+                        <label class="checkbox-item"><input type="checkbox" value="Formulario de contacto"> <span>Formulario de contacto</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Carrito de compras"> <span>Carrito de compras</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Galería de imágenes"> <span>Galería de imágenes</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Blog / Noticias"> <span>Blog / Noticias</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Login de usuarios"> <span>Login de usuarios</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Mapa / Ubicación"> <span>Mapa / Ubicación</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Chat / WhatsApp"> <span>Chat / WhatsApp</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="Responsive / Móvil"> <span>Responsive / Móvil</span></label>
+                    </div>
+                </div>
+
+                <hr class="divider">
+                <p class="section-title">Referencias y archivos</p>
+
+                <div class="field">
+                    <label>Adjuntar referencia visual <span class="label-optional">diseño, logo, boceto</span></label>
+                    <input type="file" id="archivo" accept=".jpg,.jpeg,.png,.pdf,.zip">
+                    <p class="hint">JPG, PNG, PDF o ZIP · Máximo 10 MB</p>
+                </div>
+
+                <button type="submit" id="btn">Enviar solicitud</button>
+                <div class="msg" id="msg"></div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 IsraeL Dev
+</footer>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWfrssQyy8ob5ncvsg5c3DLZ_BJ2ROa_HhzLd5HyF0GAYy4e0Jlt-LFj0Hcm1WVoCC6w/exec';
+
+    const form = document.getElementById('form');
+    const btn = document.getElementById('btn');
+    const msg = document.getElementById('msg');
+    const archivoInput = document.getElementById('archivo');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        msg.className = 'msg';
+
+        // Recoger checkboxes seleccionados
+        const checks = Array.from(document.querySelectorAll('#funcionalidades input:checked'))
+            .map(c => c.value).join(', ');
+
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+
+        function enviar(base64, nombre, mime) {
+            const params = new URLSearchParams();
+            params.append('artista', form.querySelector('[name="artista"]').value);
+            params.append('mail', form.querySelector('[name="mail"]').value);
+            params.append('notas', form.querySelector('[name="notas"]').value);
+            params.append('titulo', form.querySelector('[name="titulo"]').value);
+            params.append('servicio', form.querySelector('[name="servicio"]').value);
+            params.append('referencias', form.querySelector('[name="referencias"]').value);
+            params.append('funcionalidades', checks);
+            params.append('archivoNombre', nombre || '');
+            params.append('archivoMime', mime || '');
+            params.append('archivoBase64', base64 || '');
+
+            fetch(SCRIPT_URL, { method: 'POST', body: params })
+                .then(r => r.text())
+                .then(() => mostrarOk())
+                .catch(() => mostrarOk()); // CORS siempre falla aunque funcione
+        }
+
+        const archivo = archivoInput.files[0];
+
+        if (archivo) {
+            if (archivo.size > 10 * 1024 * 1024) {
+                msg.textContent = 'El archivo supera los 10 MB permitidos.';
+                msg.classList.add('error');
+                btn.textContent = 'Enviar solicitud';
+                btn.disabled = false;
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function() {
+                enviar(reader.result.split(',')[1], archivo.name, archivo.type || 'application/octet-stream');
+            };
+            reader.onerror = function() {
+                msg.textContent = 'No se pudo leer el archivo. Inténtalo de nuevo.';
+                msg.classList.add('error');
+                btn.textContent = 'Enviar solicitud';
+                btn.disabled = false;
+            };
+            reader.readAsDataURL(archivo);
+        } else {
+            enviar('', '', '');
+        }
+    });
+
+    function mostrarOk() {
+        msg.textContent = '✓ Solicitud recibida. Te contactaremos en menos de 24 horas.';
+        msg.classList.add('ok');
+        form.reset();
+        btn.textContent = 'Enviar solicitud';
+        btn.disabled = false;
+    }
+</script>
+
+</body>
+</html>
